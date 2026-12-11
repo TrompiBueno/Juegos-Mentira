@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mentira Fresca</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#130820;--bg2:#1d0f33;--ink:#0b0414;--or:#ff6a1a;--wh:#fffaf2;--pu:#7b3fd0;--mut:#a592c4;--D:'Anton','Impact',sans-serif;--M:'Space Mono',ui-monospace,monospace;--B:'Karla',system-ui,sans-serif;--N:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:var(--B);font-weight:700;color:var(--wh);background-color:var(--bg);background-image:var(--N);overflow-x:hidden;user-select:none}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 3px)}
+.app{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:18px 18px 50px;min-height:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.rec{font:700 11px var(--M);letter-spacing:.16em;color:var(--wh)}.rec::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--or);margin-right:7px;animation:bl 1.2s steps(1) infinite}@keyframes bl{50%{opacity:.15}}
+.tb{display:flex;gap:6px;flex-wrap:wrap}
+.ib{background:transparent;border:1px solid #ffffff55;color:var(--wh);border-radius:5px;font:400 11px var(--M);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;cursor:pointer;transition:background .15s,border-color .15s}.ib:hover{background:#ffffff1a;border-color:var(--or)}.ib.off{opacity:.45}
+.prog{display:flex;gap:4px;margin:0 0 16px}.prog i{flex:1;height:7px;border:2px solid var(--wh);background:transparent}.prog i.d{background:var(--or);border-color:var(--or)}.prog i.c{background:var(--wh)}
+h1{font:400 clamp(54px,17vw,104px)/.88 var(--D);text-transform:uppercase;margin:22px 0 14px;text-align:center;color:var(--wh);letter-spacing:.01em;text-shadow:4px 4px 0 var(--or),8px 8px 0 var(--ink);transform:rotate(-2deg)}
+h1.t2{font-size:clamp(34px,10vw,54px);margin:10px 0 18px;transform:none;text-shadow:3px 3px 0 var(--or),5px 5px 0 var(--ink)}
+h2{font:400 clamp(26px,7.5vw,38px)/1.05 var(--D);text-transform:uppercase;margin:6px 0 10px;text-align:center;letter-spacing:.01em}
+.sub{font:400 13.5px/1.65 var(--M);color:#d9cdee;text-align:center;margin:12px auto 26px;max-width:440px}
+.card{position:relative;background-color:var(--wh);color:var(--ink);border:3px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--or);padding:22px 18px;margin-bottom:24px;animation:in .45s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes in{from{translate:0 26px;opacity:0;rotate:-1.5deg}}
+.card.dk{background-color:var(--bg2);color:var(--wh);border-color:var(--wh);box-shadow:6px 6px 0 var(--pu)}
+.card .sub{color:#5a4a72;font:400 13px/1.6 var(--M);margin:10px auto}.card.dk .sub{color:#cbbbe6}
+.lbl{font:700 12px var(--M);letter-spacing:.14em;text-transform:uppercase;color:var(--or);display:block;margin-bottom:12px}
+.eb{font:700 11.5px var(--M);letter-spacing:.14em;text-transform:uppercase;color:#7a6a92;text-align:center;margin:0}.card.dk .eb{color:var(--mut)}
+.center{text-align:center}
+.chip{padding:8px 16px;background:transparent;border:2px solid var(--ink);border-radius:5px;color:var(--ink);font:700 15px var(--M);cursor:pointer;margin:4px 6px 4px 0;transition:transform .1s}.chip:hover{transform:translate(-1px,-1px)}.chip.on{background:var(--or);box-shadow:3px 3px 0 var(--ink)}
+.prow{display:flex;gap:8px;margin-bottom:8px}.prow input,textarea,.field{flex:1;min-width:0;width:100%;font:700 16px var(--B);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:5px;padding:10px}
+textarea{resize:none;height:110px;line-height:1.35}
+.x{width:42px;border:2px solid var(--ink);background:transparent;color:#c0310a;border-radius:5px;font:700 20px var(--M);cursor:pointer}.x:disabled{opacity:.3}
+.chk{display:flex;gap:10px;align-items:center;margin:10px 0;font-size:15px}.chk input{width:20px;height:20px;accent-color:var(--or)}
+.btn{display:block;width:100%;max-width:380px;margin:14px auto;font:700 16px var(--M);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:var(--or);border:3px solid var(--ink);border-radius:6px;padding:17px 14px;cursor:pointer;box-shadow:5px 5px 0 var(--wh);transition:transform .08s,box-shadow .08s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--wh)}
+.btn.w{background:var(--wh)}.btn.d{background:transparent;color:var(--wh);border-color:var(--wh);box-shadow:5px 5px 0 var(--pu)}
+.btn:active:not(:disabled){transform:translate(4px,4px);box-shadow:1px 1px 0 var(--wh)}.btn:disabled{opacity:.4}
+.big{font:400 clamp(44px,14vw,78px)/1 var(--D);text-transform:uppercase;text-align:center;margin:6px 0;word-break:break-word}
+.q{font:400 clamp(24px,6.8vw,34px)/1.12 var(--D);text-align:center;margin:14px 0;text-transform:none}
+.tag{display:inline-block;font:700 11px var(--M);letter-spacing:.14em;text-transform:uppercase;padding:3px 10px;border:2px solid currentColor;border-radius:3px}
+.ev{margin:14px 0 4px;padding:10px 12px;border:2px dashed var(--or);font:700 13px/1.5 var(--M);color:var(--ink);text-align:center}
+.ans{position:relative;display:block;width:100%;text-align:left;font:700 17px/1.35 var(--B);padding:14px 14px 14px 56px;margin-bottom:12px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--pu);animation:in .5s cubic-bezier(.2,1.3,.4,1) both;word-break:break-word}
+.ans b{position:absolute;left:0;top:0;bottom:0;width:42px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--wh);font:400 24px var(--D)}
+button.ans{cursor:pointer;transition:transform .1s}button.ans:hover:not(:disabled){transform:translate(-2px,-2px)}button.ans.on{background:var(--or);box-shadow:4px 4px 0 var(--ink)}button.ans:disabled{opacity:.4}
+.ans .who{display:none;font:700 11px var(--M);letter-spacing:.1em;text-transform:uppercase;margin-top:8px}.ans.rv .who{display:block}.ans.rv{animation:fl .6s both}@keyframes fl{from{transform:rotateX(90deg)}}
+.ans.win{background:#ffe3cf;box-shadow:4px 4px 0 var(--or);border-color:var(--or)}.ans .who i{font-style:normal;color:#c0310a}
+.li{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:8px;border:2px solid var(--ink);border-radius:5px;background:#f3ecfa;font-size:15px}.li span{flex:1}.li b{font:700 15px var(--M)}.li.g b{color:#0f7a42}
+.rk{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:8px;border:2px solid var(--wh);border-radius:5px}.rk .p{font:400 24px var(--D);width:30px;color:var(--or)}.rk span{flex:1}.rk b{font:400 28px var(--D)}.rk small{font:700 12px var(--M);color:var(--or);margin-left:6px}
+.timer{height:10px;border:2px solid var(--ink);background:#fff;margin:6px 0 12px}.timer i{display:block;height:100%;background:var(--or);transition:width 1s linear}
+.score{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 18px}.pill{font:700 12px var(--M);border:2px solid var(--wh);border-radius:99px;padding:3px 11px}
+#modal{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:#000c;padding:20px}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:9;background:var(--wh);color:var(--ink);border:2px solid var(--ink);border-radius:5px;padding:10px 16px;display:none;font:400 13px var(--M)}
+.cf{position:fixed;top:-20px;animation:fall linear forwards;pointer-events:none;z-index:8}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.stamp{display:inline-block;font:400 clamp(38px,12vw,60px)/1 var(--D);text-transform:uppercase;padding:2px 14px;border:5px solid var(--or);color:var(--or);transform:rotate(-5deg);animation:st .45s cubic-bezier(.2,2.2,.4,1) both}@keyframes st{from{scale:2.6;rotate:-18deg;opacity:0}}
+.bl{display:inline-block;min-width:96px;border-bottom:5px solid var(--or);margin:0 4px;vertical-align:-3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.pl{font:700 17px var(--B);padding:14px 8px;border:3px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--pu);cursor:pointer;overflow:hidden;text-overflow:ellipsis}.pl:hover{transform:translate(-2px,-2px)}.pl.on{background:var(--or);box-shadow:4px 4px 0 var(--ink)}
+</style></head><body>
+<div class="app"><div class="top"><span class="rec">EN DIRECTO · CLANDESTINO</span><div class="tb"><button class="ib" id="rs" style="display:none">Reiniciar</button><button class="ib" id="ex" style="display:none">Salir</button><button class="ib" id="fs">Pantalla completa</button><button class="ib" id="bs">Sonido</button><button class="ib off" id="bm">Música</button></div></div><div id="pg"></div><div id="v"></div></div>
+<div id="modal"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),V=$('#v');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const CATS={HI:'Historia',CI:'Ciencia',AN:'Animales',GE:'Mundo',TE:'Tecnología y marcas',CP:'Cuerpo humano',CU:'Curiosidades',PE:'Personalizada'};
+const QS=`HI|Los antiguos romanos usaban ____ como enjuague bucal.|Orina
+HI|En el siglo XIX, en Europa se fabricaba pintura con polvo de ____ egipcias.|Momias
+HI|En 1386, un tribunal francés condenó a muerte a una ____ por matar a un niño.|Cerda
+HI|En 1518, cientos de personas bailaron sin parar durante días en Estrasburgo: la epidemia de ____.|Baile
+HI|En 1885 se vendían gotas para el dolor de muelas hechas con ____.|Cocaína
+HI|La Coca-Cola original llevaba extracto de hojas de ____.|Coca
+HI|Pedro el Grande de Rusia puso un impuesto sobre las ____.|Barbas
+HI|En 1807, Napoleón fue atacado por una multitud de ____.|Conejos
+HI|En 1816, tras la erupción del volcán Tambora, se habló del «año sin ____».|Verano
+HI|Los antiguos egipcios se afeitaban las cejas cuando moría su ____.|Gato
+HI|Los aztecas usaban ____ como moneda.|Granos de cacao
+HI|En 1925, un estafador vendió dos veces la Torre ____.|Eiffel
+HI|Los Juegos Olímpicos de 1900 incluyeron una prueba de tiro a ____ vivas.|Palomas
+HI|La guerra más corta de la historia, en Zanzíbar en 1896, duró unos ____ minutos.|38
+HI|Cleopatra vivió más cerca de la llegada del ser humano a la ____ que de la construcción de la Gran Pirámide.|Luna
+HI|En la Edad Media, los barberos también hacían de ____.|Cirujanos
+HI|En la Holanda del siglo XVII, un solo bulbo de ____ llegó a costar como una casa.|Tulipán
+HI|La Universidad de Oxford es más antigua que el Imperio ____.|Azteca
+HI|En la Navidad de 1914, soldados enemigos jugaron al ____ en tierra de nadie.|Fútbol
+HI|Los vikingos nunca llevaron cascos con ____.|Cuernos
+CI|El agua caliente a veces se congela antes que la fría: es el efecto ____.|Mpemba
+CI|Los plátanos son ligeramente ____ por su potasio.|Radiactivos
+CI|En Venus, un día dura más que un ____.|Año
+CI|Un rayo calienta el aire hasta unos ____ grados.|30.000
+CI|En el espacio, los astronautas crecen unos ____ centímetros.|Cinco
+CI|La Torre Eiffel crece unos ____ centímetros en verano por el calor.|15
+CI|Los seres humanos compartimos cerca del ____ % de nuestro ADN con el plátano.|60
+CI|Un gramo de oro se puede estirar hasta formar un hilo de más de ____ kilómetros.|Dos
+CI|El Sol contiene el ____ % de la masa del sistema solar.|99,8
+CI|La luz del Sol tarda unos ____ minutos en llegar a la Tierra.|Ocho
+CI|Cada segundo caen unos ____ rayos en el planeta.|100
+CI|Los tiburones existen desde antes que los ____.|Árboles
+CI|El cuerpo humano tiene hierro suficiente para fabricar un ____.|Clavo
+CI|La piel se renueva por completo más o menos cada ____ semanas.|Cuatro
+CI|El sonido viaja unas ____ veces más rápido en el agua que en el aire.|Cuatro
+AN|Las nutrias marinas duermen cogidas de la ____ para no separarse.|Mano
+AN|Los koalas tienen ____ casi idénticas a las humanas.|Huellas dactilares
+AN|Los pulpos tienen ____ corazones.|Tres
+AN|Los gatos no pueden saborear lo ____.|Dulce
+AN|El corazón de un camarón está en la ____.|Cabeza
+AN|Los wombats hacen caca en forma de ____.|Cubo
+AN|El ojo de un avestruz es más grande que su ____.|Cerebro
+AN|Las mariposas saborean con las ____.|Patas
+AN|Los dálmatas nacen sin ____.|Manchas
+AN|La piel de los osos polares es de color ____.|Negro
+AN|Los pingüinos tienen ____, aunque no se vean.|Rodillas
+AN|Las jirafas tienen solo ____ vértebras en el cuello, igual que los humanos.|Siete
+AN|Un caracol puede dormir hasta ____ años seguidos.|Tres
+AN|El colibrí es la única ave que puede volar hacia ____.|Atrás
+AN|Las estrellas de mar no tienen ____.|Cerebro
+AN|Los perezosos bajan del árbol una vez por semana para hacer ____.|Caca
+AN|Los flamencos nacen de color ____.|Gris
+AN|Los hipopótamos segregan un «sudor» de color ____ que los protege del sol.|Rojo
+AN|Los elefantes son los únicos mamíferos que no pueden ____.|Saltar
+AN|Los koalas duermen unas ____ horas al día.|20
+AN|Las ardillas plantan sin querer miles de ____ al olvidar dónde guardaron sus frutos.|Árboles
+GE|En Islandia no hay ____.|Mosquitos
+GE|El país con más husos horarios del mundo es ____.|Francia
+GE|Está prohibido vender ____ en Singapur.|Chicle
+GE|En la localidad noruega de Longyearbyen está prohibido ____.|Morir
+GE|Rusia abarca ____ husos horarios.|Once
+GE|Mónaco es más pequeño que el parque ____ de Nueva York.|Central Park
+GE|Estambul está situada en dos ____.|Continentes
+GE|El desierto más grande del mundo no es el Sáhara, sino la ____.|Antártida
+GE|El país con más pirámides del mundo es ____.|Sudán
+GE|En Suiza es ilegal tener un solo ____ como mascota, porque se sentiría solo.|Cobaya
+GE|La palabra «ojalá» viene del ____.|Árabe
+GE|En Japón existe una palabra para «morir por exceso de trabajo»: ____.|Karoshi
+GE|La bandera de ____ es la única del mundo que no es rectangular ni cuadrada.|Nepal
+TE|El primer ratón de ordenador, de 1964, era de ____.|Madera
+TE|El primer SMS de la historia decía «Merry ____».|Christmas
+TE|El primer mensaje de Twitter decía «just setting up my ____».|twttr
+TE|El primer vídeo de YouTube trataba sobre unos ____.|Elefantes
+TE|Nintendo empezó fabricando ____.|Naipes
+TE|Mario se llamó al principio ____.|Jumpman
+TE|«Lego» viene del danés «leg godt», que significa «juega ____».|Bien
+TE|Adidas toma su nombre de su fundador, ____.|Adi Dassler
+TE|El logotipo de Starbucks es una ____.|Sirena
+TE|La primera webcam del mundo se creó para vigilar una ____ de café.|Cafetera
+TE|Google se llamó al principio ____.|BackRub
+TE|Amazon estuvo a punto de llamarse ____.|Cadabra
+TE|El primer producto vendido por internet fue un ____ de Sting.|CD
+TE|El primer correo electrónico se envió en el año ____.|1971
+TE|En el siglo XIX, el kétchup se vendía como ____.|Medicina
+CP|Los bebés nacen con unos ____ huesos.|300
+CP|Un estornudo puede salir a más de ____ km/h.|100
+CP|La córnea no tiene ____ sanguíneos.|Vasos
+CP|Los glóbulos rojos no tienen ____.|Núcleo
+CP|Parpadeamos unas ____ veces al día.|15.000
+CP|Pasamos aproximadamente un ____ de nuestra vida durmiendo.|Tercio
+CP|Tenemos más o menos tantas ____ en el cuerpo como células propias.|Bacterias
+CP|El revestimiento del estómago se renueva cada ____ días.|Tres o cuatro
+CP|El hueso más pequeño del cuerpo humano está en el ____.|Oído
+CP|La uña que más rápido crece es la del dedo ____.|Corazón
+CP|La parte del cuerpo que más energía consume es el ____.|Cerebro
+CU|La miel puede durar miles de años: se han encontrado tarros comestibles en ____ egipcias.|Tumbas
+CU|Los camaleones cambian de color sobre todo para ____.|Comunicarse
+CU|Las abejas pueden aprender a reconocer ____ humanos.|Rostros
+CU|La caja negra de los aviones es de color ____.|Naranja
+CU|El país que más café consume por persona es ____.|Finlandia
+CU|La comida más robada del mundo es el ____.|Queso
+CU|El animal que más personas mata al año es el ____.|Mosquito
+CU|El primer país que dio el voto a las mujeres a nivel nacional fue ____.|Nueva Zelanda
+CU|El Quijote se publicó por primera vez en el año ____.|1605`.split('\n').map(l=>{const [c,q,a]=l.split('|');return{c,q,a}});
+const EVENTS=['Los falsos deben responder en tres palabras o menos.','Todas las respuestas deben empezar por «Obviamente».','Todas las respuestas deben sonar muy seguras y muy rápidas.','Hay que responder como un presentador de telediario.','Los falsos deben añadir «…o eso dicen» al final.','Hay que responder con voz de villano de película.','Hay que mencionar a un primo que «lo vio todo».','Hay que responder en tercera persona.','Hay que responder susurrando como si fuera un secreto de estado.'];
+let cfg=Object.assign({names:['','','',''],laps:1,typed:false,secs:45,chaos:false,custom:true},LS.get('mf2_cfg',{}));
+let set=Object.assign({snd:true},LS.get('mf_set',{}));
+let G=null,TM=null,TT=[],A=null;const save=()=>{LS.set('mf2_cfg',cfg);LS.set('mf_set',set)};
+function ctx(){if(!A)A=new (window.AudioContext||window.webkitAudioContext)();if(A.state==='suspended')A.resume()}
+function tn(f,d,t='sine',v=.15,w=0,f2){if(!A||!set.snd)return;const o=A.createOscillator(),g=A.createGain(),n=A.currentTime+w;o.type=t;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(A.destination);o.start(n);o.stop(n+d+.05)}
+function sfx(k){ctx();if(k==='click')tn(520,.07,'triangle',.1);if(k==='go'){tn(300,.12,'triangle',.1);tn(450,.15,'triangle',.1,.08)}if(k==='ok'){tn(660,.12,'triangle',.15);tn(990,.3,'triangle',.15,.1)}if(k==='bad')tn(220,.35,'sawtooth',.09,0,110);if(k==='tick')tn(900,.04,'square',.04);if(k==='drum')for(let i=0;i<9;i++)tn(110+i*7,.07,'triangle',.12,i*.07);if(k==='flip')tn(400,.08,'square',.06,0,700);if(k==='win')[392,523,659,784,1046].forEach((f,i)=>tn(f,.6,'triangle',.15,i*.15))}
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2600)};
+$('#bs').onclick=()=>{set.snd=!set.snd;$('#bs').classList.toggle('off',!set.snd);save();sfx('click')};$('#bs').classList.toggle('off',!set.snd);
+const au=new Audio('ambiente.mp3');au.loop=true;au.volume=.3;au.onerror=()=>au.removeAttribute('src');
+$('#bm').onclick=()=>{ctx();if(!au.getAttribute('src')){toast('Añade ambiente.mp3 junto al HTML para tener música');return}set.mus=!set.mus;set.mus?au.play().catch(()=>{}):au.pause();$('#bm').classList.toggle('off',!set.mus);save()};
+document.addEventListener('pointerdown',()=>{if(set.mus&&au.getAttribute('src'))au.play().catch(()=>{});$('#bm').classList.toggle('off',!(set.mus&&au.getAttribute('src')))},{once:true});
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){toast('Tu navegador no permite pantalla completa')}};
+function ask(t,sub,yes){const m=$('#modal');m.style.display='flex';m.innerHTML=`<div class="card" style="max-width:380px"><h2>${t}</h2><p class="sub">${sub||''}</p><button class="btn" id="y">Sí</button><button class="btn w" id="n">No</button></div>`;$('#y').onclick=()=>{m.style.display='none';yes()};$('#n').onclick=()=>m.style.display='none'}
+$('#ex').onclick=()=>ask('¿Abandonar la partida?','Se perderá el progreso.',()=>{G=null;menu()});$('#rs').onclick=()=>ask('¿Reiniciar la partida?','Volverás a la ronda 1.',begin);
+const total=()=>cfg.names.length*cfg.laps;
+function show(h,m={},prog=true){clearInterval(TM);TT.forEach(clearTimeout);TT=[];V.innerHTML=h;const on=!!(G&&G.on);$('#rs').style.display=$('#ex').style.display=on?'':'none';$('#pg').innerHTML=on&&prog?`<div class="prog">${Array.from({length:G.R},(_,i)=>`<i class="${i<G.r?'d':i===G.r?'c':''}"></i>`).join('')}</div>`:'';for(const k in m){const e=V.querySelector(k);if(e)e.onclick=()=>{sfx('click');m[k]()}}window.scrollTo(0,0)}
+const after=(ms,f)=>TT.push(setTimeout(f,ms));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ph=s=>esc(s).replace(/_{3,}/g,'<span class="bl"></span>');
+/* menú */
+function menu(){G=null;show(`<h1>Mentira<br>Fresca</h1><p class="sub">Un concurso clandestino. Alguien lee una frase, uno dice la verdad y los demás mienten. ¿Sabrás quién es el sincero?</p><button class="btn" id="a">NUEVA PARTIDA</button><button class="btn d" id="b">CÓMO JUGAR</button><button class="btn d" id="c">MIS FRASES</button><button class="btn d" id="d">ESTADÍSTICAS</button>`,{'#a':setup,'#b':how,'#c':custom,'#d':stats})}
+function how(){show(`<h1 class="t2">Cómo jugar</h1><div class="card"><p>1. En cada ronda hay un <b>lector</b>. Ve en secreto una frase con un hueco, como «En Rusia, Pedro el Grande puso un impuesto sobre las ____», y la lee en voz alta.</p><p>2. Los demás reciben una identidad secreta: todos ven la respuesta real, pero solo el <b>sincero</b> debe decirla. Los <b>falsos</b> tienen que inventarse otra distinta.</p><p>3. Cada uno completa la frase (en voz alta o escribiéndola).</p><p>4. El lector elige quién dice la verdad.</p><p><b>Puntos.</b> El lector acierta: +3, y el sincero suma +1. El lector falla: el falso que lo engañó gana +2.</p></div><button class="btn w" id="m">VOLVER</button>`,{'#m':menu})}
+function custom(){const C=LS.get('mf_custom2',[]);show(`<h1 class="t2">Mis frases</h1><div class="card"><span class="lbl">Nueva frase</span><input class="field" id="cq" maxlength="160" placeholder="Frase con hueco: En Egipto los gatos eran ____" style="margin-bottom:8px"><input class="field" id="ca" maxlength="80" placeholder="Respuesta verdadera"><button class="btn" id="add" style="margin-bottom:0">AÑADIR</button></div><div class="card"><span class="lbl">Guardadas (${C.length})</span>${C.length?C.map((x,i)=>`<div class="li"><span>${esc(x.q)}<br><small>${esc(x.a)}</small></span><button class="x" data-d="${i}">×</button></div>`).join(''):'<p class="sub">Aún no hay frases propias.</p>'}</div><button class="btn w" id="m">VOLVER</button>`,{'#m':menu,'#add':()=>{let q=$('#cq').value.trim();const a=$('#ca').value.trim();if(!q||!a){toast('Escribe la frase y su respuesta');return}if(!/_{3,}/.test(q))q+=' ____';C.push({q,a});LS.set('mf_custom2',C);custom()}});V.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{C.splice(+b.dataset.d,1);LS.set('mf_custom2',C);custom()})}
+function stats(){const s=LS.get('mf_stats',{g:0,r:0,w:{}}),w=Object.entries(s.w).sort((a,b)=>b[1]-a[1]);show(`<h1 class="t2">Estadísticas</h1><div class="card center"><p class="eb">Partidas jugadas</p><div class="big">${s.g}</div><p class="eb">Rondas jugadas: ${s.r}</p></div><div class="card"><span class="lbl">Victorias</span>${w.length?w.map(([n,v])=>`<div class="li"><span>${esc(n)}</span><b>${v}</b></div>`).join(''):'<p class="sub">Aún no hay partidas terminadas.</p>'}</div><button class="btn d" id="r">BORRAR ESTADÍSTICAS</button><button class="btn w" id="m">VOLVER</button>`,{'#m':menu,'#r':()=>ask('¿Borrar estadísticas?','',()=>{LS.set('mf_stats',{g:0,r:0,w:{}});stats()})})}
+function setup(){const C=cfg,n=C.names.length;
+show(`<h1 class="t2">Nueva partida</h1><div class="card"><span class="lbl">Jugadores (${n})</span>${C.names.map((x,i)=>`<div class="prow"><input data-n="${i}" value="${esc(x)}" maxlength="14" placeholder="Jugador ${i+1}"><button class="x" data-d="${i}" ${n<=3?'disabled':''}>×</button></div>`).join('')}<button class="chip" id="add" ${n>=12?'disabled':''}>+ Añadir jugador</button></div>
+<div class="card"><span class="lbl">Vueltas (cada jugador lee una vez por vuelta)</span>${[1,2,3].map(x=>`<button class="chip ${x===C.laps?'on':''}" data-l="${x}">${x}</button>`).join('')}<p class="sub" style="text-align:left">${n*C.laps} rondas en total.</p></div>
+<div class="card"><span class="lbl">Opciones</span><label class="chk"><input type="checkbox" id="ty" ${C.typed?'checked':''}> Respuestas escritas (si no, se dicen en voz alta)</label>${C.typed?`<span class="lbl" style="margin-top:10px">Tiempo para escribir (s)</span>${[20,30,45,60,90].map(x=>`<button class="chip ${x===C.secs?'on':''}" data-s="${x}">${x}</button>`).join('')}`:''}<label class="chk"><input type="checkbox" id="ch" ${C.chaos?'checked':''}> Modo caos: una norma disparatada cada ronda</label><label class="chk"><input type="checkbox" id="cu" ${C.custom?'checked':''}> Incluir mis frases (${LS.get('mf_custom2',[]).length})</label></div>
+<button class="btn" id="go">¡A PLATÓ!</button><button class="btn w" id="m">VOLVER</button>`,{'#m':menu,'#go':begin,'#add':()=>{C.names.push('');setup()}});
+V.querySelectorAll('[data-n]').forEach(e=>e.oninput=()=>C.names[e.dataset.n]=e.value);
+V.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>{C.names.splice(e.dataset.d,1);setup()});
+V.querySelectorAll('[data-l]').forEach(e=>e.onclick=()=>{C.laps=+e.dataset.l;setup()});
+V.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{C.secs=+e.dataset.s;setup()});
+$('#ty').onchange=e=>{C.typed=e.target.checked;setup()};$('#ch').onchange=e=>C.chaos=e.target.checked;$('#cu').onchange=e=>C.custom=e.target.checked}
+/* partida */
+function begin(){const seen={};cfg.names=cfg.names.map((x,i)=>{let s=x.trim()||'Jugador '+(i+1);if(seen[s]){seen[s]++;s+=' '+seen[s]}else seen[s]=1;return s});save();
+let pool=[...QS];if(cfg.custom)pool=pool.concat(LS.get('mf_custom2',[]).map(x=>({c:'PE',q:x.q,a:x.a})));
+G={on:true,P:cfg.names,sc:cfg.names.map(()=>0),r:0,R:cfg.names.length*cfg.laps,pool:shuffle(pool),pi:0};round()}
+const nextQ=()=>G.pool[G.pi++%G.pool.length];
+function round(){const n=G.P.length;G.rd=G.r%n;G.q=nextQ();G.ev=cfg.chaos?EVENTS[Math.floor(Math.random()*EVENTS.length)]:null;G.as=G.P.map((p,i)=>i).filter(i=>i!==G.rd);G.tr=G.as[Math.floor(Math.random()*G.as.length)];G.ans={};reader()}
+const turn=(name,label,cb,pre='Turno de')=>show(`<div class="card center"><p class="eb">${pre}</p><div class="big">${esc(name)}</div><p class="sub">Que nadie más mire la pantalla.</p></div><button class="btn" id="o">${label}</button>`,{'#o':cb});
+const priv=cb=>show(`<div class="card dk center"><h2>Pasa el móvil al siguiente jugador</h2><p class="sub">Pantalla oculta. No mires.</p></div><button class="btn w" id="o">ESTOY LISTO</button>`,{'#o':cb});
+function reader(){turn(G.P[G.rd],'VER MI FRASE',()=>ask('¿Eres '+esc(G.P[G.rd])+'?','Hoy eres el lector. Si no lo eres, pulsa «No».',()=>{sfx('go');
+show(`<div class="card center"><p class="eb">Ronda ${G.r+1} de ${G.R} · Eres el lector</p><span class="tag" style="margin-top:12px;color:#c0310a">${CATS[G.q.c]}</span><div class="q">${ph(G.q.q)}</div><p class="sub">Léela en voz alta a los demás. Después, ellos completarán el hueco: uno dirá la verdad y el resto mentirá. Tú tendrás que adivinar quién es el sincero.</p>${G.ev?`<div class="ev">NORMA DEL CAOS: ${G.ev}</div>`:''}</div><button class="btn" id="o">LEÍDA · REPARTIR IDENTIDADES</button><button class="btn d" id="s">SALTAR FRASE</button>`,{'#o':()=>deal(0),'#s':()=>{G.q=nextQ();reader()}})}))}
+function deal(k){if(k>=G.as.length)return cfg.typed?pickReader(true):speak();const i=G.as[k],last=k+1>=G.as.length;
+turn(G.P[i],'VER MI IDENTIDAD',()=>ask('¿Eres '+esc(G.P[i])+'?','Si no lo eres, pulsa «No» y pasa el móvil.',()=>{sfx('go');const t=i===G.tr;
+const body=t?`<span class="tag" style="color:#0f7a42">Eres el sincero</span><div class="q" style="font-size:22px">${ph(G.q.q)}</div><p class="sub">La respuesta real es:</p><div class="q" style="color:#c0310a">${esc(G.q.a)}</div><p class="sub">Dila con naturalidad y que el lector se la crea.</p>`:`<span class="tag" style="color:#c0310a">Eres un falso</span><div class="q" style="font-size:22px">${ph(G.q.q)}</div><p class="sub">La respuesta real es:</p><div class="q" style="color:#c0310a;text-decoration:line-through">${esc(G.q.a)}</div><p class="sub">¡No la digas! Invéntate otra que suene creíble, para no acertar por casualidad.</p>`;
+show(`<div class="card center">${body}${G.ev?`<div class="ev">NORMA: ${G.ev}</div>`:''}</div><button class="btn" id="o">${cfg.typed?'ESCRIBIR RESPUESTA':'OCULTAR IDENTIDAD'}</button>`,{'#o':()=>{if(cfg.typed)write(k);else last?deal(k+1):priv(()=>deal(k+1))}})}))}
+function write(k){const i=G.as[k];let left=cfg.secs,done=false;const send=()=>{if(done)return;done=true;clearInterval(TM);G.ans[i]=$('#tx').value.trim()||'…';sfx('go');k+1<G.as.length?priv(()=>deal(k+1)):deal(k+1)};
+show(`<div class="card"><p class="eb">${esc(G.P[i])}</p><div class="q" style="font-size:22px">${ph(G.q.q)}</div><p class="sub">${i===G.tr?'Real':'Real (no la digas)'}: <b>${esc(G.q.a)}</b></p><div class="timer"><i id="tb" style="width:100%"></i></div><textarea id="tx" maxlength="100" placeholder="¿Qué va en el hueco?"></textarea><p class="sub" style="text-align:right;margin:4px 0 0"><span id="tt">${left}</span> s</p></div><button class="btn" id="o">ENVIAR</button>`,{'#o':send});
+$('#tx').focus();TM=setInterval(()=>{left--;$('#tt').textContent=left;$('#tb').style.width=(left/cfg.secs*100)+'%';if(left<=5&&left>0)sfx('tick');if(left<=0)send()},1000)}
+function speak(){const o=shuffle(G.as);show(`<div class="card center"><p class="eb">Ronda de respuestas</p><div class="q">${ph(G.q.q)}</div><p class="sub">Por este orden, cada uno completa el hueco en voz alta. <b>${esc(G.P[G.rd])}</b> escucha.</p>${o.map((i,k)=>`<div class="li" style="text-align:left"><b>${k+1}</b><span>${esc(G.P[i])}</span></div>`).join('')}</div><button class="btn" id="o">EL LECTOR DECIDE</button>`,{'#o':()=>pickReader(false)})}
+function pickReader(typed){sfx('drum');let sel=null,ord=shuffle(G.as);
+show(`<div class="card center"><p class="eb">Decide ${esc(G.P[G.rd])}</p><div class="q">${ph(G.q.q)}</div><p class="sub">¿Quién dice la verdad?</p></div>${typed?ord.map(i=>`<button class="ans" data-i="${i}"><b>${esc(G.P[i]).slice(0,2).toUpperCase()}</b>${esc(G.ans[i])}<div class="who" style="display:block">${esc(G.P[i])}</div></button>`).join(''):`<div class="grid">${ord.map(i=>`<button class="pl" data-i="${i}">${esc(G.P[i])}</button>`).join('')}</div>`}<button class="btn" id="o" disabled>ELEGIR</button>`,{'#o':()=>ask('¿Seguro?','Elegir a '+esc(G.P[sel])+' como el sincero.',()=>reveal(sel))});
+V.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{sfx('click');sel=+b.dataset.i;V.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('on',x===b));$('#o').disabled=false})}
+function reveal(pick){const n=G.P.length,ok=pick===G.tr,pts=new Array(n).fill(0);if(ok){pts[G.rd]+=3;pts[G.tr]+=1}else pts[pick]+=2;
+G.pts=pts;G.prev=[...G.sc];pts.forEach((p,i)=>G.sc[i]+=p);
+show(`<div class="card center"><p class="eb">Revelación</p><div class="q" style="font-size:22px">${ph(G.q.q)}</div></div>${G.as.map((i,k)=>`<div class="ans" id="a${k}"><b>${esc(G.P[i]).slice(0,2).toUpperCase()}</b>${cfg.typed?esc(G.ans[i]):'Dijo su respuesta en voz alta'}<div class="who">${esc(G.P[i])} · <i>${i===G.tr?'Sincero':'Falso'}</i></div></div>`).join('')}<div id="out" style="display:none"></div>`);
+G.as.forEach((i,k)=>after(800+k*900,()=>{const e=$('#a'+k);e.classList.add('rv');if(i===G.tr)e.classList.add('win');sfx('flip')}));
+after(900+G.as.length*900,()=>{sfx(ok?'ok':'bad');const o=$('#out');o.style.display='block';
+o.innerHTML=`<div class="card center"><div class="stamp">${ok?'¡Acierto!':'Engañado'}</div><p class="sub">${ok?esc(G.P[G.rd])+' descubrió a <b>'+esc(G.P[G.tr])+'</b>.':esc(G.P[pick])+' engañó a '+esc(G.P[G.rd])+'. El sincero era <b>'+esc(G.P[G.tr])+'</b>.'}</p><p class="sub"><b>La respuesta real:</b> ${esc(G.q.a)}</p><div style="text-align:left;margin-top:12px">${pts.map((p,i)=>({p,i})).sort((a,b)=>b.p-a.p).map(x=>`<div class="li ${x.p?'g':''}"><span>${esc(G.P[x.i])}${x.i===G.rd?' (lector)':''}</span><b>${x.p?'+'+x.p:'0'}</b></div>`).join('')}</div></div><button class="btn" id="c">CLASIFICACIÓN</button>`;$('#c').onclick=()=>{sfx('click');board()};o.scrollIntoView({behavior:'smooth',block:'end'})})}
+function board(){const o=G.P.map((p,i)=>i).sort((a,b)=>G.sc[b]-G.sc[a]),last=G.r+1>=G.R;G.r++;
+show(`<h1 class="t2">Clasificación</h1><div class="card dk">${o.map((i,k)=>`<div class="rk"><span class="p">${k+1}</span><span>${esc(G.P[i])}${G.pts[i]?`<small>+${G.pts[i]}</small>`:''}</span><b data-f="${G.prev[i]}" data-t="${G.sc[i]}">${G.prev[i]}</b></div>`).join('')}</div><button class="btn" id="o">${last?'RESULTADOS FINALES':'SIGUIENTE RONDA'}</button>`,{'#o':()=>last?final():round()});
+V.querySelectorAll('[data-t]').forEach(b=>{const f=+b.dataset.f,t=+b.dataset.t;let c=f;if(f===t)return;const iv=setInterval(()=>{c++;b.textContent=c;sfx('tick');if(c>=t)clearInterval(iv)},120);TT.push(iv)})}
+function final(){G.on=false;sfx('win');const C=['#ff6a1a','#fffaf2','#7b3fd0','#ffb27a'];for(let k=0;k<60;k++){const c=document.createElement('div');c.className='cf';c.style.cssText=`left:${Math.random()*100}%;width:9px;height:15px;background:${C[k%4]};animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()*1.5}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),8000)}
+const o=G.P.map((p,i)=>i).sort((a,b)=>G.sc[b]-G.sc[a]),top=G.sc[o[0]],w=o.filter(i=>G.sc[i]===top);
+const s=LS.get('mf_stats',{g:0,r:0,w:{}});s.g++;s.r+=G.R;w.forEach(i=>s.w[G.P[i]]=(s.w[G.P[i]]||0)+1);LS.set('mf_stats',s);
+show(`<h1 class="t2">${w.length>1?'Empate':'Ganador'}</h1><div class="card center"><div class="stamp">${w.map(i=>esc(G.P[i])).join(' y ')}</div><p class="sub">${top} puntos</p></div><div class="card dk">${o.map((i,k)=>`<div class="rk"><span class="p">${k+1}</span><span>${esc(G.P[i])}</span><b>${G.sc[i]}</b></div>`).join('')}</div><button class="btn" id="a">NUEVA PARTIDA</button><button class="btn d" id="m">VOLVER AL MENÚ</button>`,{'#a':begin,'#m':menu},false)}
+menu();
+</script></body></html>
